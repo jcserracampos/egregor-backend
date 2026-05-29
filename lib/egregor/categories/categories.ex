@@ -27,6 +27,20 @@ defmodule Egregor.Categories do
     |> Repo.all()
   end
 
+  @doc """
+  Returns the closed set of bucket names (the 7 seeded categories).
+
+  These are the broad, navigational level of the two-level taxonomy. They are
+  stored in the same `categories` table as dynamic tags; the `is_bucket` flag
+  (added by a subsequent migration) is what distinguishes them at the schema
+  level. The list returned here is the source of truth for what may ever be a
+  bucket — the Taxonomist agent must only emit bucket names from this set.
+
+  See the ADR `decisions/2026-05-28-two-level-taxonomy` in the project vault.
+  """
+  @spec bucket_names() :: [String.t()]
+  def bucket_names, do: Map.keys(@defaults)
+
   def get_category!(id), do: Repo.get!(Category, id)
 
   def get_by_name(name) do
